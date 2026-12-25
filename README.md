@@ -1,4 +1,4 @@
-# Receipt OCR with review
+# Receipt OCR with review on Catalyst by Zoho
 
 Reads receipt photos with Zia OCR on Catalyst by Zoho, stores the merchant, date, total and currency, and sends unclear receipts to a person.
 
@@ -189,6 +189,15 @@ Totals are only taken from lines with a label such as "Total" or "Amount due". T
 - **Run live on 25 December 2026** in the Development environment, India data centre: uploads, OCR of both samples and 44 damaged copies, reviews, bad input, a missing and a wrong key, repeated and overlapping uploads, retries and reviews, and the image link. See [RESULTS.md](RESULTS.md).
 - **Tested only locally** with 47 automated tests: dropped connections, a function that stops halfway, and a review during a retry. They run the real `@zcatalyst` packages against a fake network. The page was tried only with `npm run preview`.
 - **Not tested:** photos of real paper receipts, the page hosted on Catalyst, the Production environment, other data centres, and sustained load.
+
+## Related examples
+
+- [catalyst-spreadsheet-export](https://github.com/srinathpasupathi/catalyst-spreadsheet-export): export a table to an Excel file in the background
+- [catalyst-appointment-booking](https://github.com/srinathpasupathi/catalyst-appointment-booking): take bookings without double booking
+- [catalyst-expense-approvals](https://github.com/srinathpasupathi/catalyst-expense-approvals): submit, approve and reject expenses with an audit trail
+- [catalyst-feedback-board](https://github.com/srinathpasupathi/catalyst-feedback-board): collect ideas and votes from visitors
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
