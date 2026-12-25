@@ -175,7 +175,7 @@ Totals are only taken from lines with a label such as "Total" or "Amount due". T
 - **The SDK may send a write again after a dropped connection.** The second copy then fails as a duplicate of your own row. For uploads, a random `OwnerToken` tells the two cases apart. For reviews, the stored values do.
 - **If the function stops halfway, the receipt stays in `processing`.** Upload the same image again after two minutes to continue.
 - **On Node 20, `npm install` without exact versions gives you the wrong SDK.** The 1.x `@zcatalyst` packages need Node 22, so npm quietly picks an old 0.0.x release instead. The versions here are pinned, and a test checks them.
-- **An Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) to answer.** In the tests OCR took about 1 second for the samples and 4 seconds for a 2.3 MB photo-sized image.
+- **An Advanced I/O function has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/) by default to answer.** In the tests OCR took about 1 second for the samples and 4 seconds for a 2.3 MB photo-sized image.
 
 ## When you don't need this
 
@@ -189,6 +189,10 @@ Totals are only taken from lines with a label such as "Total" or "Amount due". T
 - **Run live on 25 December 2026** in the Development environment, India data centre: uploads, OCR of both samples and 44 damaged copies, reviews, bad input, a missing and a wrong key, repeated and overlapping uploads, retries and reviews, and the image link. See [RESULTS.md](RESULTS.md).
 - **Tested only locally** with 47 automated tests: dropped connections, a function that stops halfway, and a review during a retry. They run the real `@zcatalyst` packages against a fake network. The page was tried only with `npm run preview`.
 - **Not tested:** photos of real paper receipts, the page hosted on Catalyst, the Production environment, other data centres, and sustained load.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

@@ -45,3 +45,7 @@
 - Use only made-up receipts in `samples/` and `test/`.
 - Never commit `catalyst-config.json`.
 - A new reason code also needs a sentence in `client/main.js`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
