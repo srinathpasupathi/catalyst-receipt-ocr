@@ -38,7 +38,7 @@ To look at the page first, run `npm run preview`. It uses made-up data and fake 
 
 You need Node.js 22 or later (I use 24), a Catalyst project, and the Catalyst CLI (`npm install -g zcatalyst-cli`, then `catalyst login`).
 
-1. Link the folder to your project. Keep the existing `catalyst.json` if it asks.
+1. Link the folder to your project. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
@@ -168,7 +168,7 @@ Totals are only taken from lines with a label such as "Total" or "Amount due". T
 - **The merchant is the weakest value.** It is the first line near the top that looks like a name. If the shop's name is only in a logo, OCR may miss it and a wrong line can be taken.
 - **Only English labels are known.** OCR [reads more languages](https://docs.catalyst.zoho.com/en/sdk/javascript/v1/zia-services/ocr/), but the rules in `lib/parse.js` look for words like "Total". Other receipts go to review.
 - **Everyone with the key sees every receipt.** Receipts can hold names and card digits. For access per person, use [Catalyst Authentication](https://docs.catalyst.zoho.com/en/cloud-scale/help/authentication/introduction/) instead of a shared key. There is no rate limit either.
-- **The full text is stored too,** cut at 10,000 characters, which is the [size of a Text column](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). Remove `OcrText` if you don't need it. Nothing here deletes old receipts.
+- **The full text is stored too,** cut at 10,000 characters, which is the default [size of a Text column](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). Remove `OcrText` if you don't need it. Nothing here deletes old receipts.
 - **Only the exact same file counts as a duplicate.** Two photos of one receipt are two receipts.
 - **Keep `ImageHash` and `ReceiptRef` unique.** They stop two uploads of one image from creating two rows, and two reviewers from both saving. The `AttemptCount` counter depends on `ImageHash` being unique too. You can't change that setting after the column is made.
 - **The first review stays.** A review is inserted as its own row, and its unique `ReceiptRef` lets only one in. Measured on 25 December 2026 in the Development environment: of 20 overlapping reviews of one receipt, 1 was saved and 19 got a 409, in each of 12 rounds. That's an observation, not a documented guarantee. To correct a review, change the values in both tables.
