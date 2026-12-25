@@ -1,0 +1,14 @@
+{
+  "deployment": {
+    "name": "receipt_ocr",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "RECEIPTS_ACCESS_KEY": "replace-with-a-long-random-value",
+      "STRATUS_BUCKET": "replace-with-your-bucket-name"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

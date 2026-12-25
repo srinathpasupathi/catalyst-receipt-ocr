@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "targets": ["receipt_ocr"],
+    "source": "functions"
+  },
+  "client": {
+    "source": "client"
+  }
+}

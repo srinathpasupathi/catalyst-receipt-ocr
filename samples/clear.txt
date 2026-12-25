@@ -1,0 +1,15 @@
+BLUE HERON CAFE
+14 Sample Street, Exampleville
+Tel: 555-0100
+
+Date: 14 Dec 2026  09:41
+
+2 x Flat white          7.00
+1 x Oat biscuit         2.50
+
+Subtotal                9.50
+Tax 10%                 0.95
+TOTAL            EUR   10.45
+
+Card                   10.45
+Thank you

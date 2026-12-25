@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipts</title>
+  <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Receipts</h1>
+    <button id="sign-out" type="button" class="quiet" hidden>Forget key</button>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <form id="key-form" class="card">
+      <h2>Access key</h2>
+      <label for="key">Key</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <p class="hint">Kept in this browser tab only.</p>
+      <button type="submit">Continue</button>
+    </form>
+
+    <div id="app" hidden>
+      <form id="upload-form" class="card">
+        <h2>Add a receipt</h2>
+        <label for="image">PNG or JPEG, up to 5 MB</label>
+        <input id="image" type="file" accept="image/png,image/jpeg" required>
+        <button type="submit">Read receipt</button>
+      </form>
+
+      <section class="card" aria-labelledby="list-title">
+        <h2 id="list-title">Receipts</h2>
+        <label for="status">Show</label>
+        <select id="status">
+          <option value="needs_review">Needs review</option>
+          <option value="ocr_failed">Could not be read</option>
+          <option value="parsed">Read without doubts</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="processing">Being read</option>
+        </select>
+        <ul id="list"></ul>
+        <p id="empty" class="hint" hidden>Nothing here.</p>
+        <p id="more" class="hint" hidden>Only the newest 50 are shown.</p>
+      </section>
+
+      <section id="detail" class="card" aria-labelledby="detail-title" hidden>
+        <h2 id="detail-title" tabindex="-1">Check this receipt</h2>
+        <div id="why">
+          <p>Please check these points:</p>
+          <ul id="reasons"></ul>
+        </div>
+        <div class="columns">
+          <img id="photo" alt="The uploaded receipt">
+          <form id="review-form" novalidate>
+            <label for="merchant">Merchant</label>
+            <input id="merchant" maxlength="200" autocomplete="off" aria-describedby="merchant-error">
+            <p id="merchant-error" class="error"></p>
+
+            <label for="date">Date</label>
+            <input id="date" type="date" aria-describedby="date-hint date-error">
+            <p id="date-hint" class="hint"></p>
+            <p id="date-error" class="error"></p>
+
+            <label for="total">Total</label>
+            <input id="total" inputmode="decimal" autocomplete="off" placeholder="12.50" aria-describedby="total-hint total-error">
+            <p id="total-hint" class="hint"></p>
+            <p id="total-error" class="error"></p>
+
+            <label for="currency">Currency code</label>
+            <input id="currency" maxlength="3" autocomplete="off" placeholder="USD" aria-describedby="currency-hint currency-error">
+            <p id="currency-hint" class="hint"></p>
+            <p id="currency-error" class="error"></p>
+
+            <button type="submit">Save</button>
+            <button id="close" type="button" class="quiet">Close</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
